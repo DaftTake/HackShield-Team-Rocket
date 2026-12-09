@@ -46,7 +46,10 @@ def receive_estimate(db: sqlite3.Connection, claim: IntakeSnapshot,
             with TemporaryDirectory() as temp:
                 path = Path(temp) / ("estimate" + suffix)
                 path.write_bytes(content)
-                facts = extract_estimate(path, ref)
+                extracted = extract_estimate(path, ref)
+                if extracted.issues:
+                    raise ValueError("; ".join(extracted.issues))
+                facts = extracted.facts
             db.execute("INSERT INTO received_estimates VALUES(?, ?, ?, ?, ?)",
                        (key, name, digest, content, json.dumps(facts)))
             row = {"name": name, "facts": json.dumps(facts)}

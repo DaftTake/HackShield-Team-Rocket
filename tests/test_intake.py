@@ -1,7 +1,9 @@
 """Check source-linked intake for the supplied synthetic claims."""
 
+import shutil
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from vericlaim.intake import IntakeError, snapshot
 
@@ -32,3 +34,20 @@ class IntakeTests(unittest.TestCase):
         """Reject an unmatched identifier before joining policy data."""
         with self.assertRaises(IntakeError):
             snapshot(Path("data"), "unknown")
+
+    def test_partial_estimate(self) -> None:
+        """Keep supported facts when duplicate totals prevent valuation."""
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copytree("data/sample-claim", root / "sample-claim")
+            estimate = root / "sample-claim/repair-estimate.txt"
+            with estimate.open("a", encoding="utf-8") as source:
+                source.write("\nMontant total TTC: 2800 EUR\n")
+            data = snapshot(root, "CLM-DEMO-001")
+        fields = {item["attributes"]["field"] for item in data["evidences"]}
+        self.assertIn("repair_zone", fields)
+        self.assertIn("estimate_date", fields)
+        self.assertNotIn("estimate_total_minor", fields)
+        self.assertEqual(len(data["estimate_issues"]), 1)
+        self.assertIn("Ambiguous Montant total TTC",
+                      data["estimate_issues"][0])

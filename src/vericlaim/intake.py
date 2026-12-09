@@ -100,7 +100,15 @@ def fact(field: str, value: object, kind: str, ref: str) -> Evidence:
                     attributes=attrs)
 
 
-def extract_estimate(path: Path, ref: str) -> list[Evidence]:
+@dataclass
+class EstimateExtraction:
+    """Expose supported facts alongside fields requiring clarification."""
+
+    facts: list[Evidence]
+    issues: list[str]
+
+
+def extract_estimate(path: Path, ref: str) -> EstimateExtraction:
     """Extract labeled facts with TXT line or PDF page and line references."""
     is_pdf = path.suffix.lower() == ".pdf"
     if is_pdf:
@@ -118,23 +126,30 @@ def extract_estimate(path: Path, ref: str) -> list[Evidence]:
         ("Date du devis", "estimate_date", iso_date),
         ("Montant total TTC", "estimate_total_minor", money),
     ]
-    facts: list[Evidence] = []
+    result = EstimateExtraction([], [])
     for label, field, parse in fields:
         hits = [(location, line) for location, line in lines
                 if line.partition(":")[0].strip() == label and ":" in line]
         if len(hits) != 1:
-            raise IntakeError(f"Expected one {label} in {ref}")
+            reason = "Missing" if not hits else "Ambiguous"
+            result.issues.append(f"{reason} {label} in {ref}")
+            continue
         location, quote = hits[0]
         raw = quote.partition(":")[2].strip()
-        if field == "estimate_total_minor":
-            if not raw.endswith(" EUR"):
-                raise IntakeError("Estimate total must specify EUR")
-            raw = raw.removesuffix(" EUR")
-        item = fact(field, parse(raw), "pdf", location)
+        try:
+            if field == "estimate_total_minor":
+                if not raw.endswith(" EUR"):
+                    raise IntakeError("Expected a total in EUR")
+                raw = raw.removesuffix(" EUR")
+            value = parse(raw)
+        except ValueError as exc:
+            result.issues.append(f"Invalid {label} at {location}: {exc}")
+            continue
+        item = fact(field, value, "pdf", location)
         mime = "application/pdf" if is_pdf else "text/plain"
         item["attributes"].update(mime_type=mime, quote=quote)
-        facts.append(item)
-    return facts
+        result.facts.append(item)
+    return result
 
 
 @dataclass(frozen=True)
@@ -243,7 +258,9 @@ def snapshot(root: Path, claim_id: str) -> IntakeSnapshot:
         try:
             path = (sources.folder / estimates[0]).resolve()
             ref = path.relative_to(root).as_posix()
-            facts.extend(extract_estimate(path, ref))
+            extracted = extract_estimate(path, ref)
+            facts.extend(extracted.facts)
+            estimate_issues.extend(extracted.issues)
         except (OSError, ValueError, RuntimeError) as exc:
             estimate_issues.append(
                 f"Unusable estimate ({estimates[0]}): {exc}")
