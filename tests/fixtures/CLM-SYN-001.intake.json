@@ -1,0 +1,193 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-policy-id",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#/0/policy_id",
+      "claim": "policy_id: POL-SYN-AUTO-001",
+      "confidence": 1.0,
+      "attributes": {
+        "field": "policy_id",
+        "value": "POL-SYN-AUTO-001"
+      }
+    },
+    {
+      "evidence_id": "ev-incident-date",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#/0/incident/date",
+      "claim": "incident_date: 2026-11-17",
+      "confidence": 1.0,
+      "attributes": {
+        "field": "incident_date",
+        "value": "2026-11-17"
+      }
+    },
+    {
+      "evidence_id": "ev-description",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#/0/incident/description",
+      "claim": "description: Lateral impact while parking.",
+      "confidence": 1.0,
+      "attributes": {
+        "field": "description",
+        "value": "Lateral impact while parking."
+      }
+    },
+    {
+      "evidence_id": "ev-declared-minor",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#/0/estimated_amount_eur",
+      "claim": "declared_minor: 185000",
+      "confidence": 1.0,
+      "attributes": {
+        "field": "declared_minor",
+        "value": 185000,
+        "currency": "EUR"
+      }
+    },
+    {
+      "evidence_id": "ev-coverage",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/policies.json#/0/coverage",
+      "claim": "coverage: ['collision_damage', 'theft', 'glass']",
+      "confidence": 1.0,
+      "attributes": {
+        "field": "coverage",
+        "value": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-deductible-minor",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/policies.json#/0/deductible_eur",
+      "claim": "deductible_minor: 30000",
+      "confidence": 1.0,
+      "attributes": {
+        "field": "deductible_minor",
+        "value": 30000,
+        "currency": "EUR"
+      }
+    },
+    {
+      "evidence_id": "ev-incident-type",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#/0/incident/type",
+      "claim": "incident_type: collision",
+      "confidence": 1.0,
+      "attributes": {
+        "field": "incident_type",
+        "value": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-effective-from",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/policies.json#/0/effective_from",
+      "claim": "effective_from: 2026-01-01",
+      "confidence": 1.0,
+      "attributes": {
+        "field": "effective_from",
+        "value": "2026-01-01"
+      }
+    },
+    {
+      "evidence_id": "ev-effective-to",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/policies.json#/0/effective_to",
+      "claim": "effective_to: 2026-12-31",
+      "confidence": 1.0,
+      "attributes": {
+        "field": "effective_to",
+        "value": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-attachment-inventory",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#/0/attachments",
+      "claim": "attachment_inventory: ['../sample-claim/damage-left-side.svg', '../sample-claim/repair-estimate.txt']",
+      "confidence": 1.0,
+      "attributes": {
+        "field": "attachment_inventory",
+        "value": [
+          "../sample-claim/damage-left-side.svg",
+          "../sample-claim/repair-estimate.txt"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-estimate-reference",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt#line=2",
+      "claim": "estimate_reference: DEV-001",
+      "confidence": 1.0,
+      "attributes": {
+        "field": "estimate_reference",
+        "value": "DEV-001",
+        "mime_type": "text/plain",
+        "quote": "Reference: DEV-001"
+      }
+    },
+    {
+      "evidence_id": "ev-repair-zone",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt#line=4",
+      "claim": "repair_zone: aile avant gauche et portiere avant gauche",
+      "confidence": 1.0,
+      "attributes": {
+        "field": "repair_zone",
+        "value": "aile avant gauche et portiere avant gauche",
+        "mime_type": "text/plain",
+        "quote": "Zone: aile avant gauche et portiere avant gauche"
+      }
+    },
+    {
+      "evidence_id": "ev-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt#line=6",
+      "claim": "estimate_date: 2026-11-18",
+      "confidence": 1.0,
+      "attributes": {
+        "field": "estimate_date",
+        "value": "2026-11-18",
+        "mime_type": "text/plain",
+        "quote": "Date du devis: 2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-estimate-total-minor",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt#line=5",
+      "claim": "estimate_total_minor: 185000",
+      "confidence": 1.0,
+      "attributes": {
+        "field": "estimate_total_minor",
+        "value": 185000,
+        "currency": "EUR",
+        "mime_type": "text/plain",
+        "quote": "Montant total TTC: 1850 EUR"
+      }
+    }
+  ],
+  "stage": "intake",
+  "intake_issues": [],
+  "estimate_issues": [],
+  "fraud": {
+    "score": 0.0,
+    "assessable": false,
+    "signals": []
+  },
+  "consistency": {
+    "status": "ambiguous",
+    "issues": [
+      "Assessment pending"
+    ]
+  },
+  "snapshot_hash": "3dfcd48ce7ba1b6951ef32de3d7472248ecd789ae6c5f9ebb0cf3bcdf6ddc3c4"
+}

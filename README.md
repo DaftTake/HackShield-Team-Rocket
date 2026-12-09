@@ -4,6 +4,60 @@ VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le sy
 
 Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
 
+Pour la répartition des tâches entre Walid et son binôme, les fichiers à prendre en charge et les étapes d’intégration, consulter le [README de l’équipe](TEAM_README.md).
+
+## Run the handler desk
+
+Run `make install`, then `make desk` and open **http://127.0.0.1:8765**. The desk and CLI use the same intake service. The desk stores local session data in `desk.sqlite`. To run an independent demo, use `make desk ARGS="--case-db /tmp/new-demo.sqlite"` with a fresh database path.
+
+1. Open **CLM-SYN-002**, start a call, and load the sample caller statement. Confirm it and mark the missing estimate as requested.
+2. To correct a saved statement, enter the revised wording and select the original under **Statement revision**. Both versions stay in contact history. Only the current version contributes caller evidence.
+3. Enter the next action, choose its owner, and save the handoff. Refresh the page and start a second call. The previous note and document request appear beside the claim.
+4. Attach [the synthetic callback estimate](data/demo-callback/estimate-002.txt). Its verified total is EUR 4,200. The request closes and the evidence panel shows the extracted lines. A conflicting replacement requires manual clarification. Uploading an invalid file reports the error and leaves the request open.
+5. For a discrepancy demo, open **CLM-SYN-001** and confirm “The repair estimate is EUR 9800.” Follow the question's evidence references. Correct the same statement to “The repair estimate is EUR 1850.” The question clears and the original form and estimate remain available.
+
+**Speech and provenance.** Dictation uses the browser's speech recognition when available and requires microphone access. Some browsers send audio to their speech provider. Use synthetic calls. Typing and the labeled sample transcript work offline. Confirming a turn saves its words, input method and UTC confirmation time. Original audio and audio offsets are not recorded. Structured caller extraction currently recognizes explicit English EUR estimates and ISO accident dates. Free-form statements remain attributed text for the handler. [Browser speech recognition](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition)
+
+## Deliver evidence to the decision worker
+
+Run `make run ARGS="--claim CLM-SYN-001 --handoff"` for the intake that the peer's decision worker consumes. The checked-in [001 handoff fixture](tests/fixtures/CLM-SYN-001.intake.json) comes directly from the source form, policy, and estimate. The tests regenerate and compare it. Several schema- and provenance-error tests run alongside this comparison.
+
+For a call handled in the desk, use the same SQLite file. The handoff includes current, source-linked evidence, open intake issues, and a SHA-256 fingerprint of the canonical intake payload. The desk alone also exposes the contact timeline, superseded statements, and follow-up questions. Open **View source** on an evidence item to inspect its original JSON field, text or PDF line, or confirmed call turn.
+
+```bash
+make run ARGS="--claim CLM-SYN-002 --case-db desk.sqlite --handoff"
+make run ARGS="--claim CLM-SYN-002 --case-db desk.sqlite --revision HASH"
+```
+
+Replace `HASH` with the returned `snapshot_hash` to reproduce that version after a correction or new attachment. Replay reads only the saved intake revision and validates it before returning. The score remains unassessed until the decision worker runs. [EvidenceStore contract](contracts/evidence-store.schema.json)
+
+## Review the first intake milestone
+
+With uv installed, run `make install` (equivalent to `uv sync --locked`) from the repository root, then `make run`. To run directly with uv, use `uv run --locked python -m vericlaim.cli`. The command prints a JSON evidence snapshot for `CLM-SYN-001` to stdout. Save a copy for the decision worker with `make run ARGS="--handoff" > /tmp/vericlaim-001.json`. The extractor supports batch forms with linked policies and standalone forms with embedded policies. Both accept a labeled French repair estimate in TXT or selectable-text PDF format.
+
+Run `make run ARGS="--claim CLM-DEMO-001"` for the standalone sample, or open that reference in the handler desk. Use `--data data/sample-claim` to read directly from its folder. Its form supplies a repair amount and deductible but omits the explicit incident type and both policy validity dates. The snapshot retains the available evidence and lists those three open issues. The embedded coverage label is preserved in French.
+
+Inspect `attributes.field`, `attributes.value` and `source_ref` on each fact. Monetary fields ending in `_minor` contain integer cents with a separate currency. For 001, the estimate should read 185000 EUR cents and the policy deductible 30000 EUR cents. The document role is `pdf` as in the starter schema. TXT facts cite a line and carry MIME type `text/plain`. PDF facts cite the page and extracted line and carry MIME type `application/pdf`.
+
+PDF extraction and its integration test require the Poppler `pdftotext` executable on PATH (on Ubuntu, package `poppler-utils`). TXT parsing uses the standard library. All snapshots run through the locked JSON Schema validator. The two-page PDF fixture is at `tests/fixtures/repair-estimate.pdf`. In a copy of the batch dataset, attach a PDF in place of the TXT estimate and run `make run ARGS="--data /path/to/copied/data --claim CLM-SYN-001"`. A corrupt, locked, or image-only document yields an intake issue. Multiple estimate attachments require clarification.
+
+Run `make run ARGS="--claim CLM-SYN-002"` to see a missing estimate. A usable claim still produces a snapshot with `intake_issues`. An unknown claim or invalid required form field produces an error on stderr and a failure exit code. All intake snapshots carry `stage=intake` and `fraud.assessable=false` until the downstream assessment runs.
+
+Use `make test`, `make lint` and `make lint-strict` for checks, `make debug` to step through the CLI in pdb, and `make clean` to remove generated caches.
+
+## Review a repeat call
+
+Use the same SQLite file on both calls. For the first call, inspect the missing estimate, then record the handler's request:
+
+```bash
+make run ARGS="--claim CLM-SYN-002 --case-db /tmp/vericlaim-callback.sqlite"
+make run ARGS="--claim CLM-SYN-002 --case-db /tmp/vericlaim-callback.sqlite --mark-requested"
+```
+
+For a callback, repeat the first command. The last entry in `estimate_request_history` shows the current status and reason. Reopening the claim or repeating a confirmation adds an entry only if something changed. An unreadable upload keeps the request open and records the new reason. Once a single attached estimate yields all required fields, the request closes as `verified`. This status describes document extraction only. The downstream worker still evaluates coverage and contradictions. Use a separate database for each independent dataset.
+
+Run `make test` to replay the full sequence on a temporary copy of case 002, including an unreadable estimate and its readable replacement.
+
 ## Demarrage rapide
 
 1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.

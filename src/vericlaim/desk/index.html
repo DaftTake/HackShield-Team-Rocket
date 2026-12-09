@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriClaim · Claims desk</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div><strong>VeriClaim</strong> <span>Claims desk</span></div>
+<form id="lookup"><label for="reference">Claim reference</label> <input id="reference" required value="CLM-SYN-002"><button>Open</button></form></header>
+<main><p id="message" role="status"></p><article id="workspace" hidden>
+<div class="title"><div><span>Motor claim</span><h1 id="claim"></h1></div><button id="start">Start call</button></div>
+<div class="grid"><section><h2>Call notes</h2>
+<div id="during" hidden>
+<form id="statement"><label for="turn">Caller’s statement</label>
+<textarea id="turn" required maxlength="4000" placeholder="Enter the caller’s words, then confirm."></textarea>
+<small>Dictation uses your browser’s speech service. Use synthetic calls.</small>
+<div class="actions"><button id="mic" type="button">Dictate</button><button id="demo" type="button">Load sample statement</button></div>
+<label for="replace">Statement revision</label><select id="replace"></select>
+<button class="primary">Confirm statement</button></form>
+<form id="handoff"><h3>End call and hand off</h3><label for="note">Next action</label><textarea id="note" required maxlength="4000"></textarea>
+<label for="owner">Who acts next?</label><select id="owner"><option>Handler</option><option>Client</option><option>Garage</option></select>
+<button>Save handoff and close call</button></form></div>
+<h3>Contact history</h3><ol id="timeline"></ol></section>
+<section><h2>Claim file</h2><div id="question"></div><ul id="issues" aria-label="Open intake issues"></ul><h3>Estimate request</h3><p id="request"></p>
+<button id="asked">Mark requested</button>
+<form id="upload"><label for="file">Attach missing estimate (TXT or PDF)</label><input id="file" type="file" accept=".pdf,.txt" required><button>Verify and attach</button></form>
+<h3>Source evidence</h3><dl id="facts"></dl></section></div>
+</article></main></body></html>

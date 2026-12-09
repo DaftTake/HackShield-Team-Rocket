@@ -1,0 +1,28 @@
+[project]
+name = "vericlaim"
+version = "0.1.0"
+description = "Source-linked intake for synthetic motor insurance claims"
+requires-python = ">=3.10"
+dependencies = [
+    "jsonschema>=4.18,<5",
+]
+
+[dependency-groups]
+dev = [
+    "flake8",
+    "mypy",
+    "types-jsonschema>=4.26.0.20261006",
+]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vericlaim = ["desk/*.html", "desk/*.js", "desk/*.css"]
+
+[tool.setuptools.data-files]
+"share/vericlaim" = ["contracts/evidence-store.schema.json"]
