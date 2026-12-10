@@ -28,6 +28,10 @@ lint-strict:
 test:
 	$(RUN) python -m unittest discover -s tests -v
 
-.PHONY: desk
+.PHONY: desk speech-model
+speech-model:
+	$(RUN) python -m vericlaim.speech_model
+
 desk:
+	@$(RUN) python -m vericlaim.speech_model || echo "Starting the desk with typed input available."
 	$(RUN) python -m vericlaim.ui $(ARGS)

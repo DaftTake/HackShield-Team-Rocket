@@ -20,6 +20,7 @@ from .attachments import Upload
 from .calls import CallAction
 from .intake import record, string
 from .source_view import inspect_source
+from .speech import transcribe
 from .store import callback_snapshot
 
 
@@ -36,13 +37,24 @@ def handler_app(
         try:
             method = env["REQUEST_METHOD"]
             path = env["PATH_INFO"]
-            if path in {"/", "/app.js", "/style.css"} and method == "GET":
+            if path in {"/", "/app.js", "/recorder.js", "/style.css"} \
+                    and method == "GET":
                 name, mime = {
                     "/": ("index.html", "text/html"),
                     "/app.js": ("app.js", "text/javascript"),
+                    "/recorder.js": ("recorder.js", "text/javascript"),
                     "/style.css": ("style.css", "text/css"),
                 }[path]
                 body = assets.joinpath(name).read_bytes()
+            elif path == "/api/transcribe" and method == "POST":
+                if env.get("CONTENT_TYPE") != "application/octet-stream":
+                    raise ValueError("Send raw mono 16 kHz PCM audio.")
+                size = int(env.get("CONTENT_LENGTH") or "0")
+                language = parse_qs(env.get("QUERY_STRING", ""),
+                                    keep_blank_values=True).get(
+                                        "language", ["en"])[0]
+                words = transcribe(env["wsgi.input"], size, language)
+                body = json.dumps({"text": words}).encode()
             elif path == "/api/source" and method == "GET":
                 query = parse_qs(env["QUERY_STRING"])
                 excerpt = inspect_source(root, database,

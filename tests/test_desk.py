@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
 from unittest import TestCase
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from uuid import uuid4
 
 from vericlaim.ui import handler_app
@@ -126,9 +126,47 @@ class DeskTests(TestCase):
                   "origin": "typed", "text": "Unrelated caller"}, 400)
         self.assertEqual(self.api()["call_history"], [])
 
+    def test_invalid_dictation(self) -> None:
+        """Reject empty, silent, truncated or oversized recordings."""
+        for size, clip in [(0, b""), (32000, bytes(32000)), (4000, b"x"),
+                           (960002, b"")]:
+            response = Mock()
+            env = {"REQUEST_METHOD": "POST", "PATH_INFO": "/api/transcribe",
+                   "CONTENT_TYPE": "application/octet-stream",
+                   "CONTENT_LENGTH": str(size),
+                   "wsgi.input": io.BytesIO(clip)}
+            result = json.loads(b"".join(self.app(env, response)))
+            self.assertEqual(response.call_args.args[0], "400 Bad Request")
+            self.assertTrue(result["error"])
+
+    def test_dictation_language(self) -> None:
+        """Route both languages without saving call events."""
+        clip = b"\x00\x40\x00\xc0" * 1600
+        env = {"REQUEST_METHOD": "POST", "PATH_INFO": "/api/transcribe",
+               "CONTENT_TYPE": "application/octet-stream",
+               "CONTENT_LENGTH": str(len(clip))}
+        with patch("vericlaim.speech._decoder") as decoder:
+            decode = decoder.return_value.transcribe
+            decode.return_value = [Mock(text=" Le devis est arrivé. ")]
+            for query, lang in [("language=fr", "fr"), ("", "en")]:
+                response = Mock()
+                request = dict(env, QUERY_STRING=query)
+                parts = self.app({**request, "wsgi.input": io.BytesIO(clip)},
+                                 response)
+                self.assertEqual(json.loads(b"".join(parts))["text"],
+                                 "Le devis est arrivé.")
+                self.assertEqual(decode.call_args.kwargs["language"], lang)
+            invalid = dict(env, QUERY_STRING="language=invalid")
+            response = Mock()
+            list(self.app({**invalid, "wsgi.input": io.BytesIO(clip)},
+                          response))
+            self.assertEqual(response.call_args.args[0], "400 Bad Request")
+            self.assertEqual(decode.call_count, 2)
+        self.assertEqual(self.api()["call_history"], [])
+
     def test_static_assets(self) -> None:
         """Serve the workspace and its packaged browser resources."""
-        for path in ("/", "/app.js", "/style.css"):
+        for path in ("/", "/app.js", "/recorder.js", "/style.css"):
             response = Mock()
             data = b"".join(self.app({"REQUEST_METHOD": "GET",
                                       "PATH_INFO": path}, response))

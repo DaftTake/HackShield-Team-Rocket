@@ -8,15 +8,17 @@ Pour la répartition des tâches entre Walid et son binôme, les fichiers à pre
 
 ## Run the handler desk
 
-Run `make install`, then `make desk` and open **http://127.0.0.1:8765**. The desk and CLI use the same intake service. The desk stores local session data in `desk.sqlite`. To run an independent demo, use `make desk ARGS="--case-db /tmp/new-demo.sqlite"` with a fresh database path.
+Run `make install`, then `make desk` and open **http://127.0.0.1:8765**. The desk opens case 001 by default. Use **Switch claim** to open another reference, or open `http://127.0.0.1:8765/?claim=CLM-SYN-002` directly. Refresh keeps the selected claim. The desk and CLI use the same intake service. The desk stores local session data in `desk.sqlite`. To run an independent demo, use `make desk ARGS="--case-db /tmp/new-demo.sqlite"` with a fresh database path.
 
-1. Open **CLM-SYN-002**, start a call, and load the sample caller statement. Confirm it and mark the missing estimate as requested.
-2. To correct a saved statement, enter the revised wording and select the original under **Statement revision**. Both versions stay in contact history. Only the current version contributes caller evidence.
-3. Enter the next action, choose its owner, and save the handoff. Refresh the page and start a second call. The previous note and document request appear beside the claim.
-4. Attach [the synthetic callback estimate](data/demo-callback/estimate-002.txt). Its verified total is EUR 4,200. The request closes and the evidence panel shows the extracted lines. A conflicting replacement requires manual clarification. Uploading an invalid file reports the error and leaves the request open.
+1. Open **CLM-SYN-002**, start a call, and choose **Options → Load sample statement**. Confirm it and mark the missing estimate as requested.
+2. To correct a saved statement, enter the revised wording and select the original under **Options → Statement revision**. Both versions stay in contact history. Only the current version contributes caller evidence.
+3. Choose **End call**, enter the next action, choose its owner, and save the handoff. Refresh the page and start a second call. The previous note and document request appear beside the claim.
+4. Open **Documents** and attach [the synthetic callback estimate](data/demo-callback/estimate-002.txt). Its verified total is EUR 4,200. The request closes and the evidence panel shows the extracted lines. A conflicting replacement requires manual clarification. Uploading an invalid file reports the error and leaves the request open.
 5. For a discrepancy demo, open **CLM-SYN-001** and confirm “The repair estimate is EUR 9800.” Follow the question's evidence references. Correct the same statement to “The repair estimate is EUR 1850.” The question clears and the original form and estimate remain available.
 
-**Speech and provenance.** Dictation uses the browser's speech recognition when available and requires microphone access. Some browsers send audio to their speech provider. Use synthetic calls. Typing and the labeled sample transcript work offline. Confirming a turn saves its words, input method and UTC confirmation time. Original audio and audio offsets are not recorded. Structured caller extraction currently recognizes explicit English EUR estimates and ISO accident dates. Free-form statements remain attributed text for the handler. [Browser speech recognition](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition)
+**Testing the microphone.** Open a claim, choose **Start call**, select **English** or **Français** beside **Dictate**, and click **Dictate**. Allow microphone access. When the desk says **Speak now**, say one sentence and click **Finish dictation**. Recording also finishes at 30 seconds. The draft appears after local transcription. If the draft is empty, use **Options → Check microphone** and speak for five seconds to check your input level.
+
+**Speech and provenance.** The desk transcribes locally with multilingual Whisper large-v3-turbo (Q5). The first `make desk` downloads and verifies about 548 MiB of weights. Use `make speech-model` to prepare them before an offline demo. Later launches reuse the weights in the uv environment. The draft stays in the selected language. Review names, dates and amounts before confirming. The desk processes audio in memory and saves the edited words, input method and UTC time when you confirm. Structured caller extraction currently recognizes explicit English EUR estimates and ISO accident dates. Free-form statements remain attributed text for the handler.
 
 ## Deliver evidence to the decision worker
 
