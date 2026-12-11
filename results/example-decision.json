@@ -1,0 +1,19 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "eligible_amount_eur": 1550,
+  "citations": [
+    "ev-clm-syn-001-incident-date",
+    "ev-clm-syn-001-estimate-total",
+    "ev-clm-syn-001-policy-effective-dates",
+    "ev-clm-syn-001-policy-deductible",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 1.0,
+  "needs_human_review": false,
+  "explanation": "The collision is covered. The EUR 1,850 eligible repair estimate less the EUR 300 deductible produces EUR 1,550."
+}

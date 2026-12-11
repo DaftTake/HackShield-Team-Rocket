@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vericlaim"
+version = "0.1.0"
+description = "Reproducible synthetic motor-claims decision prototype"
+requires-python = ">=3.10"
+dependencies = [
+    "jsonschema>=4.18,<5",
+]
+
+[project.optional-dependencies]
+report = [
+    "reportlab>=4,<6",
+]
+speech = [
+    "numpy>=2.2.6",
+    "pywhispercpp>=1.4,<2",
+]
+
+[project.scripts]
+vericlaim = "vericlaim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vericlaim = ["desk/*.html", "desk/*.js", "desk/*.css"]

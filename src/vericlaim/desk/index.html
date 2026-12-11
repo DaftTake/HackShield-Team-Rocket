@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VeriClaim · Claims desk</title>
+  <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><strong>VeriClaim</strong><span>Claims desk</span></div>
+  <button data-open="lookup-dialog">Switch claim</button>
+</header>
+<dialog id="lookup-dialog" aria-labelledby="lookup-title">
+  <div class="dialog-head"><h2 id="lookup-title">Open a claim</h2><button data-close>Close</button></div>
+  <form id="lookup" method="get" action="/">
+    <label for="reference">Claim reference</label>
+    <input id="reference" name="claim" required value="CLM-SYN-001" list="claims">
+    <datalist id="claims"><option value="CLM-SYN-001"><option value="CLM-SYN-002"><option value="CLM-SYN-003"><option value="CLM-SYN-004"><option value="CLM-DEMO-001"></datalist>
+    <button class="primary">Open claim</button>
+  </form>
+</dialog>
+<main>
+  <p id="message" role="status"></p>
+  <article id="workspace" hidden>
+    <div class="case-head">
+      <div><div class="case-id"><h1 id="claim"></h1><span id="call-state"></span></div><p id="incident"></p></div>
+      <button id="start" class="primary">Start call</button>
+      <button id="end" data-open="end-dialog" hidden>End call</button>
+    </div>
+    <div class="grid">
+      <section class="card capture">
+        <div class="panel-head"><h2>Caller’s statement</h2><button id="options" data-open="options-dialog">Options</button></div>
+        <div id="idle"><p>Start a call to capture the caller’s words.</p></div>
+        <div id="during" hidden>
+          <form id="statement">
+            <label class="visually-hidden" for="turn">Caller’s statement</label>
+            <textarea id="turn" required maxlength="4000" placeholder="Type the caller’s words or use Dictate."></textarea>
+            <p id="mic-status" role="status"></p>
+            <div id="mic-check" hidden><label for="level">Input level</label> <meter id="level" min="0" max="1" value="0"></meter></div>
+            <p id="revision-status" hidden>Correcting a previous statement</p>
+            <div class="capture-actions"><div class="dictation-controls"><button id="mic" type="button" aria-pressed="false">Dictate</button>
+              <label for="speech-language" class="visually-hidden">Dictation language</label><select id="speech-language" title="Dictation language"><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option></select></div><button class="primary">Confirm statement</button></div>
+          </form>
+        </div>
+      </section>
+      <section class="card guide">
+        <h2>Call guidance</h2>
+        <button id="last-handoff" data-open="history-dialog" hidden></button>
+        <div class="prompt"><h3>Suggested question</h3><p id="question"></p><div id="citations"></div></div>
+        <div class="estimate"><h3>Estimate request</h3><p id="request"></p><button id="asked">Mark requested</button></div>
+      </section>
+    </div>
+    <nav class="resources" aria-label="Claim records">
+      <button data-open="evidence-dialog">Evidence <span id="fact-count"></span></button>
+      <button data-open="history-dialog">History <span id="history-count"></span></button>
+      <button data-open="documents-dialog">Documents</button>
+    </nav>
+
+    <dialog id="evidence-dialog" aria-labelledby="evidence-title">
+      <div class="dialog-head"><h2 id="evidence-title">Source evidence</h2><button data-close>Close</button></div>
+      <dl id="facts"></dl>
+    </dialog>
+    <dialog id="history-dialog" aria-labelledby="history-title">
+      <div class="dialog-head"><h2 id="history-title">Contact history</h2><button data-close>Close</button></div>
+      <ol id="timeline"></ol>
+    </dialog>
+    <dialog id="documents-dialog" aria-labelledby="documents-title">
+      <div class="dialog-head"><h2 id="documents-title">Documents &amp; intake issues</h2><button data-close>Close</button></div>
+      <p id="request-detail"></p><ul id="issues"></ul>
+      <form id="upload"><label for="file">Attach missing estimate (TXT or PDF)</label><input id="file" type="file" accept=".pdf,.txt" required><button class="primary">Verify and attach</button></form>
+    </dialog>
+    <dialog id="options-dialog" aria-labelledby="options-title">
+      <div class="dialog-head"><h2 id="options-title">Statement options</h2><button data-close>Close</button></div>
+      <label for="replace">Statement revision</label><select id="replace"></select>
+      <div class="option-actions"><button id="check-mic">Check microphone</button><button id="demo">Load sample statement</button></div>
+      <small>Use synthetic data for calls.</small>
+    </dialog>
+    <dialog id="end-dialog" aria-labelledby="end-title">
+      <div class="dialog-head"><h2 id="end-title">End call and hand off</h2><button data-close>Close</button></div>
+      <form id="handoff">
+        <label for="note">Next action</label><textarea id="note" required maxlength="4000"></textarea>
+        <label for="owner">Who acts next?</label><select id="owner"><option>Handler</option><option>Client</option><option>Garage</option></select>
+        <button class="primary">Save handoff and close call</button>
+      </form>
+    </dialog>
+  </article>
+</main>
+</body>
+</html>

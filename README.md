@@ -1,10 +1,69 @@
 # VeriClaim Hackathon
 
+## Current MVP status
+
+The repository now includes a runnable deterministic prototype for the four synthetic public claims. It loads the JSON fixtures, joins exact policies, parses the supplied repair estimate, retrieves and verifies contract clauses, computes explainable consistency/fraud signals, makes a blind decision, renders a cited client and handler letter, and reports basic evaluation metrics.
+
 VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
 
 Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
 
 ## Demarrage rapide
+
+Prerequisite: Python 3.10 or newer.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -e .
+python -m vericlaim.cli evaluate
+```
+
+On Fish, activate the environment with:
+
+```fish
+source .venv/bin/activate.fish
+```
+
+For a source-only run after installing the project dependencies:
+
+```bash
+python3 -m pip install -e '.[report,speech]'
+PYTHONPATH=src python3 -m vericlaim.cli evaluate
+PYTHONPATH=src python3 -m vericlaim.cli run --claim CLM-SYN-001
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+PYTHONPATH=src python3 -m vericlaim.cli desk --port 8765
+```
+
+If `python` is available, it can replace `python3` in the commands above. This environment provides `python3`, not `python`.
+
+The evaluation command processes all four public cases and prints routing, payout, confidence, latency, and citation metrics.
+
+### Local web desk
+
+Start the integrated web desk on port 8765:
+
+```bash
+PYTHONPATH=src python3 -m vericlaim.ui
+```
+
+Or use the CLI entry point:
+
+```bash
+PYTHONPATH=src python3 -m vericlaim.cli desk --port 8765
+```
+
+Open <http://127.0.0.1:8765> in your browser. The desk supports claim selection, source inspection, callback turns, estimate uploads, handoffs, and typed input. Microphone dictation is optional and requires the `speech` extra.
+
+### Submission report
+
+The Markdown report is in [REPORT.md](REPORT.md), the team metadata is in [TEAM.md](TEAM.md), and the PDF is generated with:
+
+```bash
+.venv/bin/python scripts/generate_report.py
+```
+
+The report includes the architecture, datasets, modifications, test protocol, measured results, examples, limitations, future work and submission commands.
 
 1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.
 2. Prendre connaissance du contrat [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json).
@@ -41,8 +100,6 @@ Les images ne sont pas incluses dans GitHub en raison de leur taille ; chaque eq
 
 Le pack de cas synthetiques inclut aussi des declarations, polices, clauses de contrat et resultats attendus pour tester le flux complet : [data/synthetic-dataset/README.md](data/synthetic-dataset/README.md).
 
-
-
 ## Principes non negociables
 
 - Les donnees de demonstration sont synthetiques : ne jamais deposer de donnees personnelles reelles.
@@ -51,19 +108,20 @@ Le pack de cas synthetiques inclut aussi des declarations, polices, clauses de c
 - Une sortie invalide doit etre rejetee explicitement et rester observable.
 - Les secrets restent dans un fichier `.env` local et ne sont jamais commites.
 
-## Structure
+## Project structure
 
 ```text
-BRIEF.md                 Sujet et objectifs
-ARCHITECTURE.md          Architecture cible et flux de demo
-DATASETS.md              Donnees autorisees et regles de confidentialite
-EVALUATION.md            Mesures et grille de notation
-SUBMISSION.md            Checklist de rendu des equipes
-EVALUATOR_GUIDE.md       Procedure de notation commune
-contracts/               Contrats JSON de l'interface entre agents
-data/sample-claim/       Dossier synthetique de demonstration
-data/synthetic-dataset/  Cas, polices et contrat synthetiques
-data/vehide/             Instructions pour le dataset image principal
+README.md                  Installation, run, demo and limitations
+SUBMISSION.md              Final delivery checklist
+REPORT.md / report.pdf     Implementation report
+pyproject.toml             Python package and CLI entry points
+contracts/                 EvidenceStore and data contracts
+data/                      Supplied synthetic claims and policies
+src/vericlaim/             Intake, retrieval, checks, decision and web desk
+src/vericlaim/desk/        HTML, CSS and JavaScript web interface
+results/                   Example decision and evaluation JSON
+scripts/generate_report.py PDF report generator
+tests/                     Retrieval and public-case tests
 ```
 
 ## Services optionnels

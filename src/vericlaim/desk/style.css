@@ -1,0 +1,110 @@
+:root {
+  font: 16px/1.4 "Source Sans 3", system-ui, sans-serif;
+  color: #193832;
+  background: #f1f4ef;
+  --ink: #143f37;
+  --line: #cad5cd;
+  --paper: #fffffc;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, h3, p, dl { margin: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--paper); padding: .48rem .9rem; font-weight: 600;
+}
+button:hover { background: #e8f0e9; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid #b47728; outline-offset: 2px; }
+button.primary { color: white; background: var(--ink); border-color: var(--ink); }
+button.primary:hover { background: #24594f; }
+.mast {
+  background: #103b34; color: #fff; display: flex; justify-content: space-between;
+  align-items: center; gap: .6rem; padding: .65rem max(4vw, 1rem);
+}
+.brand, .case-id, .case-head, .panel-head, .dialog-head, .capture-actions, .resources, .option-actions {
+  display: flex; align-items: center; gap: .8rem;
+}
+.brand strong, h1, h2 { font-family: Georgia, serif; font-weight: 500; }
+.brand strong { font-size: 1.55rem; letter-spacing: -.04em; }
+.brand span { padding-left: .8rem; border-left: 1px solid #71958c; color: #d5e7dd; }
+.mast button { background: transparent; border-color: #689085; color: white; }
+.mast button:hover { background: #225447; }
+main { max-width: 1190px; margin: auto; padding: clamp(.85rem, 3vh, 2rem) 4vw; }
+.case-head, .panel-head, .dialog-head, .capture-actions { justify-content: space-between; }
+.case-head > div, section { min-width: 0; }
+.case-head > button { flex-shrink: 0; }
+h1 { font-size: clamp(1.45rem, 3vw, 2.5rem); letter-spacing: -.04em; }
+h2 { font-size: clamp(1.25rem, 2.3vw, 1.7rem); }
+h3 { font-size: .85rem; color: #395c51; }
+#call-state { font-size: .8rem; color: #476459; white-space: nowrap; }
+#call-state.active::before { content: ""; display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: #238356; margin-right: .35rem; }
+#incident { font-size: .92rem; color: #4a6158; overflow-wrap: anywhere; }
+.grid { display: grid; grid-template-columns: 1.23fr 1fr; gap: 1rem; margin: clamp(.75rem, 2.5vh, 1.6rem) 0 .75rem; }
+.card { padding: clamp(.85rem, 2.4vh, 1.5rem); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+.panel-head, .guide > h2 { margin-bottom: .7rem; }
+#options { font-size: .85rem; padding: .32rem .65rem; }
+input, textarea, select { display: block; width: 100%; border: 1px solid #99afa2; border-radius: 5px; background: white; padding: .55rem .7rem; }
+textarea { resize: vertical; }
+#turn { height: clamp(5rem, 15vh, 9rem); resize: none; }
+#mic-status, small, #idle, #revision-status { color: #4f655c; font-size: .88rem; }
+#mic-status { margin: .5rem 0; }
+#revision-status, #mic-check { margin-bottom: .4rem; }
+#mic[aria-pressed=true] { background: #d7eade; border-color: #508267; }
+.prompt { border-left: 3px solid #6c9e79; background: #edf4ea; padding: .65rem .9rem; }
+.prompt p, .estimate p { margin-top: .2rem; overflow-wrap: anywhere; }
+.estimate { margin-top: .7rem; }
+.estimate button, #citations button { margin-top: .35rem; }
+#citations button { padding: .15rem .35rem; margin-right: .35rem; font-size: .82rem; }
+.resources { flex-wrap: wrap; gap: .4rem; }
+.resources button { font-size: .9rem; }
+.resources span { font-variant-numeric: tabular-nums; color: #52675c; margin-left: .25rem; }
+dialog { width: min(36rem, calc(100% - 2rem)); max-height: 85dvh; padding: 0 1.25rem 1.25rem; border: 1px solid var(--line); border-radius: 10px; color: inherit; background: var(--paper); overflow: auto; }
+dialog::backdrop { background: rgb(14 35 29 / 48%); }
+.dialog-head { position: sticky; top: 0; background: var(--paper); padding: .9rem 0; border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
+dialog label, dt { font-weight: 600; }
+dialog input, dialog textarea, dialog select { margin: .25rem 0 .8rem; }
+dialog textarea { min-height: 5rem; }
+.option-actions { flex-wrap: wrap; margin: .65rem 0; }
+dd, li { overflow-wrap: anywhere; }
+dd { margin: 0 0 1rem; }
+dt { scroll-margin-top: 5rem; }
+dd small, li small { display: block; }
+dd button { margin: .35rem 0; font-size: .85rem; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #edf4ea; padding: .65rem; }
+#timeline, #issues { padding-left: 1.4rem; }
+li { margin-bottom: .6rem; }
+#message:not(:empty), .dialog-message:not(:empty) { padding: .55rem .75rem; background: #fff0d0; margin-bottom: .6rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; gap: .6rem; margin: .65rem 0; }
+  .brand span { font-size: .85rem; }
+  .case-id { flex-wrap: wrap; gap: .15rem .55rem; }
+  main { padding: .7rem .75rem; }
+  .card { padding: .7rem .85rem; }
+  #turn { height: clamp(3.3rem, 10vh, 6rem); }
+  .panel-head, .guide > h2 { margin-bottom: .4rem; }
+  .resources button { padding: .4rem .6rem; }
+  .prompt { padding: .4rem .65rem; }
+  .estimate { margin-top: .4rem; }
+}
+@media (max-width: 380px) {
+  .brand span { display: none; }
+  .case-id { display: block; }
+}
+
+#last-handoff { display: block; max-width: 100%; margin-bottom: .4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .85rem; }
+@media (max-width: 640px) {
+  .guide > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .estimate { display: flex; align-items: center; flex-wrap: wrap; gap: .15rem .45rem; }
+  .estimate p { font-size: .85rem; margin: 0; }
+  .estimate button { margin: 0 0 0 auto; padding: .3rem .5rem; font-size: .85rem; }
+}
+
+.dictation-controls { display: flex; align-items: center; gap: .3rem; }
+#speech-language { width: auto; font-size: .85rem; padding: .45rem .25rem; }
+@media (max-width: 480px) {
+  .capture-actions { flex-wrap: wrap; gap: .3rem; }
+  .capture-actions button { padding-inline: .55rem; font-size: .88rem; }
+}

@@ -2,18 +2,28 @@
 
 ## A remettre
 
-- [ ] depot lisible avec instructions d'installation ;
-- [ ] prototype executable sur au moins un dossier complet ;
-- [ ] schema ou contrat de l'EvidenceStore ;
-- [ ] au moins une decision avec citations verifiables ;
-- [ ] score de fraude et explication des signaux ;
-- [ ] cas d'erreur ou de revue humaine ;
-- [ ] evaluation avec protocole et chiffres ;
-- [ ] limites, cout, latence et risques ;
+- [x] depot lisible avec instructions d'installation ;
+- [x] prototype executable sur les quatre dossiers publics ;
+- [x] schema ou contrat de l'EvidenceStore ;
+- [x] quatre decisions/routes sur les cas publics ;
+- [x] score de fraude et explication des signaux ;
+- [x] cas d'erreur ou de revue humaine ;
+- [x] evaluation initiale avec chiffres ;
+- [x] limites finales, cout estime, latence p95 detaillee et risques ;
 - [ ] presentation de 5 a 8 minutes ;
-- [ ] aucune donnee personnelle ni secret dans le depot.
+- [x] aucune donnee personnelle ni secret dans le depot ;
+- [x] PDF report completed and added to `report.pdf` ;
+- [x] team table includes repository-confirmed names and emails ; verify against the official registration before delivery.
 
 ## Format de demonstration
+
+Execute with `python3` if `python` is not available:
+
+```bash
+PYTHONPATH=src python3 -m vericlaim.cli run --claim CLM-SYN-001
+PYTHONPATH=src python3 -m vericlaim.cli evaluate
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
 
 1. Presenter le dossier entrant.
 2. Montrer les sorties des specialistes.
