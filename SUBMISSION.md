@@ -26,7 +26,7 @@ PYTHONPATH=src python -m vericlaim.cli evaluate
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-If `python` resolves outside the virtual environment, use `.venv/bin/python` explicitly.
+If `python` resolves outside the virtual environment, use `./.venv/bin/python` explicitly in Fish or add `env PYTHONPATH=src` before the command.
 
 1. Presenter le dossier entrant.
 2. Montrer les sorties des specialistes.

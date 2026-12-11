@@ -35,13 +35,21 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 PYTHONPATH=src python -m vericlaim.cli desk --port 8765
 ```
 
-Do not use `python3` while the virtual environment is active if it resolves to a system interpreter. Use `python` or the explicit `.venv/bin/python` executable:
+Do not use `python3` while the virtual environment is active if it resolves to a system interpreter. In Fish, prefer the activated `python` command:
 
-```bash
-.venv/bin/python -m pip install -e '.[report,speech]'
-PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
-PYTHONPATH=src .venv/bin/python -m vericlaim.cli evaluate
-PYTHONPATH=src .venv/bin/python -m vericlaim.cli desk --port 8765
+```fish
+python -m pip install -e '.[report,speech]'
+env PYTHONPATH=src python -m unittest discover -s tests -v
+env PYTHONPATH=src python -m vericlaim.cli run --claim CLM-SYN-001
+env PYTHONPATH=src python -m vericlaim.cli evaluate
+env PYTHONPATH=src python -m vericlaim.cli desk --port 8765
+```
+
+An explicit relative executable requires `./` in Fish:
+
+```fish
+./.venv/bin/python -m pip install -e '.[report,speech]'
+env PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests -v
 ```
 
 If `python` is available, it can replace `python3` in the commands above. This environment provides `python3`, not `python`.
