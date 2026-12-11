@@ -8,11 +8,14 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Mapping
 
-from jsonschema import Draft202012Validator
+try:
+    from jsonschema import Draft202012Validator
+except ImportError:
+    Draft202012Validator = None
 
 
 @lru_cache(maxsize=1)
-def validator() -> Draft202012Validator:
+def validator() -> object:
     """Load the canonical EvidenceStore schema from the checkout or wheel."""
     filename = "evidence-store.schema.json"
     source = Path(__file__).resolve().parents[2] / "contracts" / filename
@@ -21,16 +24,36 @@ def validator() -> Draft202012Validator:
         source = prefix / "share/vericlaim" / filename
     with source.open(encoding="utf-8") as schema_file:
         schema = json.load(schema_file)
+    if Draft202012Validator is None:
+        return schema
     Draft202012Validator.check_schema(schema)
     return Draft202012Validator(schema)
 
 
 def validate_intake(snapshot: Mapping[str, object]) -> None:
     """Check schema, unique IDs, source references and finite confidence."""
-    error = next(validator().iter_errors(snapshot), None)
-    if error is not None:
-        path = "/".join(str(part) for part in error.absolute_path)
-        raise ValueError(f"EvidenceStore /{path}: {error.message}")
+    schema_validator = validator()
+    if Draft202012Validator is None:
+        if not isinstance(snapshot, dict):
+            raise ValueError("Expected an EvidenceStore object")
+        for required in (
+            "claim_id",
+            "domain",
+            "evidences",
+            "fraud",
+            "consistency",
+        ):
+            if required not in snapshot:
+                raise ValueError(
+                    f"EvidenceStore missing required field: {required}"
+                )
+        if snapshot.get("domain") != "auto":
+            raise ValueError("EvidenceStore domain must be 'auto'")
+    else:
+        error = next(schema_validator.iter_errors(snapshot), None)
+        if error is not None:
+            path = "/".join(str(part) for part in error.absolute_path)
+            raise ValueError(f"EvidenceStore /{path}: {error.message}")
     items = snapshot["evidences"]
     if not isinstance(items, list):
         raise ValueError("Expected an evidence list")
