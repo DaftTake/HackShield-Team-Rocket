@@ -48,7 +48,7 @@ def build() -> None:
 
     team = [
         ["Team name", "HackShield-Team-Rocket"],
-        ["HamzaLaaz", "laazhamza502@gmail.com"],
+        ["Hamza Laaz", "laazhamza502@gmail.com"],
         ["Walid Abbad", "abbad.walid123@gmail.com"],
     ]
     team_table = Table([["Group member", "Email"]] + team, colWidths=[55 * mm, 105 * mm])

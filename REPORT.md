@@ -5,7 +5,7 @@
 | Field | Details |
 |---|---|
 | Team name | HackShield-Team-Rocket |
-| Group members and emails | HamzaLaaz — laazhamza502@gmail.com; Walid Abbad — abbad.walid123@gmail.com |
+| Group members and emails | Hamza Laaz — laazhamza502@gmail.com; Walid Abbad — abbad.walid123@gmail.com |
 | Project repository | Local fork/worktree on branch `Hamza` |
 | Report date | 2026-12-11 |
 
