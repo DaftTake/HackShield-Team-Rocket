@@ -17,13 +17,16 @@
 
 ## Format de demonstration
 
-Execute with `python3` if `python` is not available:
+Activate the virtual environment, install the package, and execute with its Python interpreter:
 
 ```bash
-PYTHONPATH=src python3 -m vericlaim.cli run --claim CLM-SYN-001
-PYTHONPATH=src python3 -m vericlaim.cli evaluate
-PYTHONPATH=src python3 -m unittest discover -s tests -v
+python -m pip install -e '.[report,speech]'
+PYTHONPATH=src python -m vericlaim.cli run --claim CLM-SYN-001
+PYTHONPATH=src python -m vericlaim.cli evaluate
+PYTHONPATH=src python -m unittest discover -s tests -v
 ```
+
+If `python` resolves outside the virtual environment, use `.venv/bin/python` explicitly.
 
 1. Presenter le dossier entrant.
 2. Montrer les sorties des specialistes.

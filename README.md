@@ -28,11 +28,20 @@ source .venv/bin/activate.fish
 For a source-only run after installing the project dependencies:
 
 ```bash
-python3 -m pip install -e '.[report,speech]'
-PYTHONPATH=src python3 -m vericlaim.cli evaluate
-PYTHONPATH=src python3 -m vericlaim.cli run --claim CLM-SYN-001
-PYTHONPATH=src python3 -m unittest discover -s tests -v
-PYTHONPATH=src python3 -m vericlaim.cli desk --port 8765
+python -m pip install -e '.[report,speech]'
+PYTHONPATH=src python -m vericlaim.cli evaluate
+PYTHONPATH=src python -m vericlaim.cli run --claim CLM-SYN-001
+PYTHONPATH=src python -m unittest discover -s tests -v
+PYTHONPATH=src python -m vericlaim.cli desk --port 8765
+```
+
+Do not use `python3` while the virtual environment is active if it resolves to a system interpreter. Use `python` or the explicit `.venv/bin/python` executable:
+
+```bash
+.venv/bin/python -m pip install -e '.[report,speech]'
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
+PYTHONPATH=src .venv/bin/python -m vericlaim.cli evaluate
+PYTHONPATH=src .venv/bin/python -m vericlaim.cli desk --port 8765
 ```
 
 If `python` is available, it can replace `python3` in the commands above. This environment provides `python3`, not `python`.
