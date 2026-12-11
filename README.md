@@ -13,16 +13,21 @@ Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre re
 Prerequisite: Python 3.10 or newer.
 
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install -e .
+python -m pip install -e .
 python -m vericlaim.cli evaluate
 ```
 
-On Fish, activate the environment with:
+Use `python3.11` instead of `python3.12` if 3.12 is unavailable. Python 3.10 or newer is supported.
+
+On Fish, create and activate the environment with:
 
 ```fish
+python3.12 -m venv .venv
 source .venv/bin/activate.fish
+python -m pip install -e .
+python -m vericlaim.cli evaluate
 ```
 
 For a source-only run after installing the project dependencies:
@@ -35,7 +40,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 PYTHONPATH=src python -m vericlaim.cli desk --port 8765
 ```
 
-Do not use `python3` while the virtual environment is active if it resolves to a system interpreter. In Fish, prefer the activated `python` command:
+Do not rely on `python3.14`, `python3` or a `python` alias unless it points to the active environment. In Fish, prefer the activated `python` command:
 
 ```fish
 python -m pip install -e '.[report,speech]'
@@ -61,13 +66,13 @@ The evaluation command processes all four public cases and prints routing, payou
 Start the integrated web desk on port 8765:
 
 ```bash
-PYTHONPATH=src python3 -m vericlaim.ui
+env PYTHONPATH=src python -m vericlaim.ui
 ```
 
 Or use the CLI entry point:
 
 ```bash
-PYTHONPATH=src python3 -m vericlaim.cli desk --port 8765
+env PYTHONPATH=src python -m vericlaim.cli desk --port 8765
 ```
 
 Open <http://127.0.0.1:8765> in your browser. The desk supports claim selection, source inspection, callback turns, estimate uploads, handoffs, and typed input. Microphone dictation is optional and requires the `speech` extra.
@@ -77,7 +82,7 @@ Open <http://127.0.0.1:8765> in your browser. The desk supports claim selection,
 The Markdown report is in [REPORT.md](REPORT.md), the team metadata is in [TEAM.md](TEAM.md), and the PDF is generated with:
 
 ```bash
-.venv/bin/python scripts/generate_report.py
+python scripts/generate_report.py
 ```
 
 The report includes the architecture, datasets, modifications, test protocol, measured results, examples, limitations, future work and submission commands.
