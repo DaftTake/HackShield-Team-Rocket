@@ -55,6 +55,17 @@ def handler_app(
                                         "language", ["en"])[0]
                 words = transcribe(env["wsgi.input"], size, language)
                 body = json.dumps({"text": words}).encode()
+            elif path == "/api/claims" and method == "GET":
+                claims_path = root / "synthetic-dataset" / "claims.json"
+                if claims_path.is_file():
+                    claims = json.loads(
+                        claims_path.read_text(encoding="utf-8")
+                    )
+                    body = json.dumps(
+                        {"claims": [item["claim_id"] for item in claims]}
+                    ).encode()
+                else:
+                    body = json.dumps({"claims": ["CLM-DEMO-001"]}).encode()
             elif path == "/api/source" and method == "GET":
                 query = parse_qs(env["QUERY_STRING"])
                 excerpt = inspect_source(root, database,

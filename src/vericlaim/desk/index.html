@@ -13,9 +13,14 @@
 <dialog id="lookup-dialog" aria-labelledby="lookup-title">
   <div class="dialog-head"><h2 id="lookup-title">Open a claim</h2><button data-close>Close</button></div>
   <form id="lookup" method="get" action="/">
-    <label for="reference">Claim reference</label>
-    <input id="reference" name="claim" required value="CLM-SYN-001" list="claims">
-    <datalist id="claims"><option value="CLM-SYN-001"><option value="CLM-SYN-002"><option value="CLM-SYN-003"><option value="CLM-SYN-004"><option value="CLM-DEMO-001"></datalist>
+    <label for="reference">Claim</label>
+    <select id="reference" name="claim" required>
+      <option value="CLM-SYN-001">CLM-SYN-001 — Complete collision</option>
+      <option value="CLM-SYN-002">CLM-SYN-002 — Missing repair estimate</option>
+      <option value="CLM-SYN-003">CLM-SYN-003 — Amount and date conflicts</option>
+      <option value="CLM-SYN-004">CLM-SYN-004 — Mechanical exclusion</option>
+      <option value="CLM-DEMO-001">CLM-DEMO-001 — Demonstration claim</option>
+    </select>
     <button class="primary">Open claim</button>
   </form>
 </dialog>

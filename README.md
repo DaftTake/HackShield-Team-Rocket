@@ -75,6 +75,8 @@ Or use the CLI entry point:
 env PYTHONPATH=src python -m vericlaim.cli desk --port 8765
 ```
 
+If a desk is already running on port 8765, stop it first with `Ctrl+C`, then restart this command. The Switch claim dialog contains all four public cases: 001, 002, 003 and 004.
+
 Open <http://127.0.0.1:8765> in your browser. The desk supports claim selection, source inspection, callback turns, estimate uploads, handoffs, and typed input. Microphone dictation is optional and requires the `speech` extra.
 
 ### Submission report
